@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - AI Reel Generator{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container gallery-container">
+    <h1 class="gallery-title">Reel Gallery</h1>
+    <div class="gallery-grid">
+        {% if reels %}
+            {% for reel in reels %}
+                <div class="gallery-item">
+                    <div class="reel-card">
+                        <div class="reel-thumbnail">
+                            <video controls preload="metadata" width="100%">
+                                <source src="{{ url_for('static', filename='reels/' + reel) }}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="reel-info">
+                            <h3>{{ reel }}</h3>
+                            <p>Generated reel</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="gallery-item">
+                <div class="reel-card">
+                    <div class="reel-info">
+                        <h3>No reels yet</h3>
+                        <p>Upload files on the Create page to generate your first reel.</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
